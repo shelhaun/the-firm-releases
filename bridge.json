@@ -1,0 +1,6 @@
+{
+  "schema": "paper-plan-1",
+  "version": 1,
+  "source": "\"\"\"Paper research baseline. Use only prices available at the decision close.\"\"\"\ndef plan(history):\n    ranked = []\n    for name, closes in sorted(history.items()):\n        if closes[-1] <= sum(closes[-150:]) / 150:\n            continue\n        score = closes[-1] / closes[-64] - 1\n        if score > 0:\n            ranked.append((-score, name))\n    return {symbol: 0.5 for score, symbol in sorted(ranked)[:2]}\n",
+  "sha256": "0d771f29864d69a65a1d2451fac66925095a09607c3d8b0d3453ce841e4d83cd"
+}
